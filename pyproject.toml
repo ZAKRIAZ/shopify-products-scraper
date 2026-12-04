@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopify-products-scraper"
+version = "0.1.0"
+description = "Shopify product scraper client: export a Shopify store's products JSON (prices, variants, SKUs, stock) to JSON or CSV with the Shopify Scraper Actor on Apify."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Flash Scrape" }]
+keywords = ["shopify", "shopify scraper", "shopify products json", "products.json", "shopify store scraper", "web scraping", "apify", "price monitoring"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+shopify-products-scraper = "shopify_products_scraper.cli:main"
+
+[project.urls]
+"Apify Actor" = "https://apify.com/flash_scraper/shopify-store-scraper"
+Pricing = "https://apify.com/flash_scraper/shopify-store-scraper/pricing"
+
+[tool.setuptools]
+packages = ["shopify_products_scraper"]

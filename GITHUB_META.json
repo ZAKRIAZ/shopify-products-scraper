@@ -1,0 +1,15 @@
+{
+  "name": "shopify-products-scraper",
+  "description": "Shopify product scraper & store scraper for Python: export any store's products JSON (prices, variants, SKUs, stock) to JSON or CSV via an Apify Actor.",
+  "homepage": "https://apify.com/flash_scraper/shopify-store-scraper",
+  "topics": [
+    "shopify",
+    "shopify-scraper",
+    "shopify-products",
+    "products-json",
+    "web-scraping",
+    "ecommerce",
+    "apify",
+    "price-monitoring"
+  ]
+}
