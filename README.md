@@ -6,8 +6,8 @@ A **Shopify product scraper** and **Shopify store scraper** for Python and the c
 
 ## Quick start (Python + apify-client)
 
-1. Sign up at [apify.com](https://apify.com) and copy [your Apify API token](https://console.apify.com/settings/integrations).
-2. `pip install apify-client` and `export APIFY_TOKEN=<your token>`.
+1. Sign up at [apify.com](https://apify.com) and create a token ([Settings > API & Integrations](https://console.apify.com/settings/integrations) > Create a new token; Apify shows its value only once).
+2. `pip install apify-client` (version 3 needs Python 3.11+) and `export APIFY_TOKEN=<your token>`.
 3. Run this ([examples/quickstart_apify_client.py](examples/quickstart_apify_client.py)):
 
 ```python
@@ -24,6 +24,8 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
 ```
 
 It prints each product's title, lowest price and in-stock flag. This input delivers up to 6 rows (5 products and 1 store row), so it costs at most $0.018 plus a $0.00005 start fee on the Free plan.
+
+In apify-client 3.x, `call()` returns a `Run` object. On Python 3.9 or 3.10, pip installs an older apify-client whose `call()` returns a dict, so `run.default_dataset_id` raises AttributeError there: use `run["defaultDatasetId"]` instead, or this repository's [command line](#command-line-this-repository), which needs no dependencies.
 
 ## Quick start (curl, one request)
 
