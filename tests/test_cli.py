@@ -23,9 +23,9 @@ ROWS = [
 ]
 
 
-def run_cli(argv, env=None):
+def run_cli(argv, env=None, stdout=None):
     """Run cli.main in-process; return (exit code, stdout, stderr)."""
-    stdout, stderr = io.StringIO(), io.StringIO()
+    stdout, stderr = stdout or io.StringIO(), io.StringIO()
     environ = {"APIFY_TOKEN": TOKEN} if env is None else env
     with mock.patch.dict(os.environ, environ, clear=True), contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(
         stderr
@@ -34,7 +34,13 @@ def run_cli(argv, env=None):
             code = cli.main(argv)
         except SystemExit as exc:  # argparse errors and --help
             code = exc.code
-    return code, stdout.getvalue(), stderr.getvalue()
+    return code, stdout.getvalue() if isinstance(stdout, io.StringIO) else None, stderr.getvalue()
+
+
+def legacy_stdout():
+    """A stdout like a redirected one on Windows with Python 3.14 or older: a cp1252 code page."""
+    raw = io.BytesIO()
+    return raw, io.TextIOWrapper(raw, encoding="cp1252", newline="")
 
 
 def no_network(*args, **kwargs):
@@ -204,6 +210,37 @@ class RunTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(out, "")
         self.assertIn("No credit left", err)
+
+
+class LegacyCodePageTests(unittest.TestCase):
+    """Rows hold text such as "The world’s most comfortable shoes" and emoji; a cp1252 stdout must not
+    crash after the run was billed, or write bytes that are not UTF-8."""
+
+    ROWS = [
+        dict(ROWS[0], title="Wool Runner – “Natural” 🐑"),
+        dict(ROWS[1], store_description="The world’s best"),
+    ]
+
+    def run_to_legacy_stdout(self, *extra):
+        http = FakeHTTP(
+            (201, run_object(status="READY")),
+            (200, run_object(status="SUCCEEDED")),
+            (200, self.ROWS, {"X-Apify-Pagination-Total": 2}),
+        )
+        raw, legacy = legacy_stdout()
+        with http.patch():
+            code, _, err = run_cli(["allbirds.com", *extra], stdout=legacy)
+        legacy.flush()
+        self.assertEqual(code, 0, err)
+        return raw.getvalue().decode("utf-8")
+
+    def test_json(self):
+        self.assertEqual(json.loads(self.run_to_legacy_stdout()), self.ROWS)
+
+    def test_csv(self):
+        table = list(csv.DictReader(io.StringIO(self.run_to_legacy_stdout("--format", "csv"))))
+        self.assertEqual(table[0]["title"], "Wool Runner – “Natural” 🐑")
+        self.assertEqual(table[1]["store_description"], "The world’s best")
 
 
 if __name__ == "__main__":

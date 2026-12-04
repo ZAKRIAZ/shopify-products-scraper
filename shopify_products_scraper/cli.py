@@ -176,6 +176,22 @@ def input_from_args(args: argparse.Namespace) -> Dict[str, Any]:
     )
 
 
+def prefer_utf8(stream: TextIO) -> None:
+    """Switch a real text stream (stdout) to UTF-8 before rows are written to it.
+
+    Rows carry text such as "’" and emoji from store data, and on Windows (Python 3.14 or older) a
+    redirected stdout defaults to a legacy code page such as cp1252: that text would then not be valid
+    UTF-8, and an emoji would crash the command after the run was billed.
+    """
+    reconfigure = getattr(stream, "reconfigure", None)
+    encoding = (getattr(stream, "encoding", None) or "").lower().replace("-", "").replace("_", "")
+    if reconfigure is not None and encoding != "utf8":
+        try:
+            reconfigure(encoding="utf-8")
+        except (ValueError, OSError):  # pragma: no cover - a stream that cannot switch keeps its own
+            pass
+
+
 def write_rows(rows: List[Dict[str, Any]], fmt: str, stream: TextIO) -> None:
     if fmt == "json":
         json.dump(rows, stream, ensure_ascii=False, indent=2)
@@ -275,6 +291,7 @@ def main(argv: Optional[Sequence[str]] = None, prog: Optional[str] = None) -> in
                 write_rows(rows, args.format, handle)
             _say(f"Wrote {len(rows)} rows to {args.output}")
         else:
+            prefer_utf8(sys.stdout)
             write_rows(rows, args.format, sys.stdout)
             _say(f"{len(rows)} rows")
     except OSError as exc:
@@ -287,4 +304,4 @@ def main(argv: Optional[Sequence[str]] = None, prog: Optional[str] = None) -> in
     return 0
 
 
-__all__ = ["build_parser", "input_from_args", "main", "write_rows"]
+__all__ = ["build_parser", "input_from_args", "main", "prefer_utf8", "write_rows"]
