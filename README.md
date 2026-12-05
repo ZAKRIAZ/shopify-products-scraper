@@ -327,6 +327,10 @@ The same Actor is available through Apify's MCP server: add `https://mcp.apify.c
 
 Run the tests with `python -m unittest` (or `pip install pytest` and `python -m pytest`).
 
+## Guides
+
+- [Best Shopify Scrapers on Apify in 2026, Compared](https://zakriaz.github.io/flash-scrape-blog/best-shopify-scrapers-apify-2026/): a dated comparison of Shopify scrapers on the Apify Store.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The client is MIT-licensed; running the Actor is a paid Apify service billed to your Apify account. Use scraped data responsibly and within applicable laws and each store's terms.
