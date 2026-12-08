@@ -1,4 +1,4 @@
-# Shopify Products Scraper: export any store's products JSON to CSV or JSON
+# Shopify Products Scraper: export a store's public products JSON to CSV or JSON
 
 A **Shopify product scraper** and **Shopify store scraper** for Python and the command line: give it a store URL and get that store's public **Shopify products JSON** feed (`/products.json`) back as flat rows (title, vendor, product type, tags, price range, variant count, in-stock flag, images, timestamps) plus one store profile row, as JSON, JSON Lines or CSV.
 
