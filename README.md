@@ -4,6 +4,8 @@ A **Shopify product scraper** and **Shopify store scraper** for Python and the c
 
 > **What this repository is.** It does not scrape Shopify on your machine. It is a small client for the [Shopify Scraper](https://apify.com/flash_scraper/shopify-store-scraper) Actor (`flash_scraper/shopify-store-scraper`) on Apify, maintained by the Actor's publisher. The Actor runs in Apify's cloud under **your own Apify account and API token** (`APIFY_TOKEN`), and **Apify bills your account**: from $3.00 per 1,000 product results on the Free plan ([live pricing](https://apify.com/flash_scraper/shopify-store-scraper/pricing)).
 
+![Real run: a Shopify store's products with prices and variants](assets/demo.gif)
+
 ## Quick start (Python + apify-client)
 
 1. Sign up at [apify.com](https://apify.com) and create a token ([Settings > API & Integrations](https://console.apify.com/settings/integrations) > Create a new token; Apify shows its value only once).
