@@ -267,12 +267,12 @@ Columns at a glance:
 
 ## Pricing
 
-The Actor is paid per event, and Apify bills **your** Apify account, the one that owns `APIFY_TOKEN`. Live prices on 2026-12-04, from the Actor's [pricing tab](https://apify.com/flash_scraper/shopify-store-scraper/pricing):
+The Actor is paid per event, and Apify bills **your** Apify account, the one that owns `APIFY_TOKEN`. Live prices read 2026-12-18 from the public Apify Store API, as on the Actor's [pricing tab](https://apify.com/flash_scraper/shopify-store-scraper/pricing):
 
 | Event | Free | Starter | Scale | Business |
 |---|---|---|---|---|
 | Product result (each dataset row) | $3.00 / 1,000 | $3.00 / 1,000 | $3.00 / 1,000 | $3.00 / 1,000 |
-| Actor start (per run, at the default 512 MB memory) | $0.00005 | $0.000045 | $0.00004 | $0.000035 |
+| Actor start (per run, at the default 512 MB memory) | $0.00005 | $0.00005 | $0.00004 | $0.00003 |
 | Platform usage | included | included | included | included |
 
 - So it is **from $3.00 per 1,000 product results on the Free plan**, plus the start fee. The pricing tab shows the Free plan at $0/month with $5 to spend in Apify Store, which it equates to up to 1,666 product results.
